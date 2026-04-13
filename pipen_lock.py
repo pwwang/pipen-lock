@@ -48,6 +48,8 @@ class CloudFileLock:
 class PipenLockPlugin:
     version = __version__
     name = "lock"
+    # Try lock and release early
+    priority = -99999
 
     def __init__(self):
         self.lock = None
