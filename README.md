@@ -8,6 +8,19 @@ Process lock for pipen to prevent multiple runs at the same time
 pip install -U pipen-lock
 ```
 
+## Development
+
+```bash
+# install project dependencies
+uv sync
+
+# include example-only dependencies
+uv sync --group examples
+
+# build distributions
+uv build
+```
+
 ## Enable/Disable
 
 The plugin is enabled by default. To disable it, either uninstall it or:

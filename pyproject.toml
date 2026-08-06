@@ -1,29 +1,33 @@
-[tool.poetry]
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
 name = "pipen-lock"
-version = "1.1.2"
+dynamic = ["version"]
 description = "Process lock for pipen to prevent multiple runs at the same time"
-authors = ["pwwang <pwwang@pwwang.com>"]
-license = "MIT"
 readme = "README.md"
+requires-python = ">=3.9"
+license = { text = "MIT" }
+authors = [
+	{ name = "pwwang", email = "pwwang@pwwang.com" }
+]
+dependencies = [
+	"pipen>=1.1,<2",
+	"filelock>=3,<4",
+]
 
-[tool.poetry.dependencies]
-python = "^3.9"
-pipen = {version = "1.1.*", allow-prereleases = true}
-filelock = "^3"
+[tool.hatch.version]
+path = "pipen_lock.py"
 
-[tool.poetry.plugins.pipen]
+[project.entry-points."pipen"]
 lock = "pipen_lock:pipen_lock_plugin"
 
-[tool.poetry.build]
-generate-setup-file = true
-
-[tool.poetry.group.examples.dependencies]
-python-dotenv = "^1.0"
-gcloud-aio-storage = ">=8.0.0"
-
-[build-system]
-requires = ["poetry-core"]
-build-backend = "poetry.core.masonry.api"
+[dependency-groups]
+examples = [
+	"python-dotenv>=1.0,<2.0",
+	"gcloud-aio-storage>=8.0.0",
+]
 
 [tool.mypy]
 ignore_missing_imports = true
@@ -31,3 +35,6 @@ allow_redefinition = true
 disable_error_code = ["attr-defined", "no-redef", "union-attr"]
 show_error_codes = true
 strict_optional = false
+
+[tool.uv]
+prerelease = "allow"
