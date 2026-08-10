@@ -1,6 +1,9 @@
-# pipen-lock
+<div align="center">
+    <img src="./logo.png" width="240px" alt="pipen-lock logo" />
 
-Process lock for pipen to prevent multiple runs at the same time
+   <p style="font-weight:bold;">Process lock for pipen to prevent multiple runs at the same time</p>
+
+</div>
 
 ## Installation
 
